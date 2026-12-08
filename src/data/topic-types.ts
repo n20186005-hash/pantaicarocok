@@ -3,6 +3,7 @@ export interface TopicSection {
   title: string;
   paragraphs?: string[];
   bullets?: string[];
+  steps?: string[];
   callout?: { title: string; text: string };
 }
 export interface TopicFaq { q: string; a: string; }
@@ -14,6 +15,7 @@ export interface TopicContent {
   sections: TopicSection[];
   faqs: TopicFaq[];
   updated: string;
+  about?: { stewardship: string; background: string; reference: string };
   related: string[];
 }
 export interface Topic {

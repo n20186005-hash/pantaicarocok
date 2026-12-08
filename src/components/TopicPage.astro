@@ -74,6 +74,7 @@ const updatedLabel = isId ? "Diperbarui" : "Updated";
       <p class="eyebrow">{groupName}</p>
       <h1 id="topic-title">{tc.h1}</h1>
       <p class="lead-copy topic-lead">{tc.lead}</p>
+      {topic.place && <p><a href={topic.place.map}>{isId ? "Buka lokasi di Google Maps" : "Open location in Google Maps"}</a></p>}
       <p class="topic-updated"><small>{updatedLabel} · {tc.updated}</small></p>
     </div>
   </section>
@@ -81,6 +82,15 @@ const updatedLabel = isId ? "Diperbarui" : "Updated";
   <section class="section topic-body" aria-label={tc.h1}>
     <div class="shell topic-grid">
       <div class="topic-sections">
+        {tc.about && (
+          <article class="topic-section" aria-labelledby="destination-about">
+            <h2 id="destination-about">{isId ? "Tentang" : "About"} {tc.h1}</h2>
+            <p><strong>{isId ? "Pengelolaan dan akses" : "Management and access"}</strong></p>
+            <p>{tc.about.stewardship}</p>
+            <p>{tc.about.background}</p>
+            <p><a href={tc.about.reference}>{isId ? "Rujukan pengelolaan dan kunjungan" : "Management and visitor reference"}</a></p>
+          </article>
+        )}
         {topic.place && (
           <article class="topic-section">
             <figure>
@@ -104,6 +114,7 @@ const updatedLabel = isId ? "Diperbarui" : "Updated";
                 {section.bullets.map((bullet) => <li>{bullet}</li>)}
               </ul>
             )}
+            {section.steps && <ol>{section.steps.map((step) => <li>{step}</li>)}</ol>}
             {section.callout && (
               <aside class="topic-callout">
                 <h3>{section.callout.title}</h3>
