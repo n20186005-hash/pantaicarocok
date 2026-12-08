@@ -5,6 +5,9 @@ import { pulau } from "./topics-pulau";
 import { makan } from "./topics-makan";
 import { rencana } from "./topics-rencana";
 
+import { mandehRoute } from "./mandeh";
+import { nearbyTopics } from "./nearby";
+
 export type TopicGroup = Topic["group"];
 
 // Ordered grouping for cluster navigation and homepage links.
@@ -14,10 +17,11 @@ export const groupLabel: Record<TopicGroup, Record<Lang, string>> = {
   kunjungan: { id: "Kunjungan", en: "Visiting" },
   pulau: { id: "Pulau & air", en: "Islands & water" },
   makan: { id: "Makan & menginap", en: "Food & stay" },
+  sekitar: { id: "Destinasi sekitar", en: "Nearby destinations" },
   rencana: { id: "Rencana & itinerari", en: "Plans & itineraries" },
 };
 
-export const allTopics: Topic[] = [...kunjungan, ...pulau, ...makan, ...rencana];
+export const allTopics: Topic[] = [...kunjungan, ...pulau, ...makan, ...rencana, mandehRoute, ...nearbyTopics];
 
 const bySlug = new Map<string, Topic>(allTopics.map((topic) => [topic.slug, topic]));
 

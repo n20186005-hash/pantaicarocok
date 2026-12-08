@@ -404,7 +404,7 @@ export const pulau: Topic[] = [
       ],
       faqs: [
         { q: "Objek apa dekat Pantai Carocok?", a: "Paling jelas adalah Bukit Langkisau dan Pulau Cingkuak, keduanya punya hubungan rute nyata dari pantai." },
-        { q: "Ada air terjun atau danau dekat?", a: "Kami tidak memasukkan objek yang tidak punya hubungan rute terverifikasi dari pantai. Rujuk peta resmi untuk opsi lebih jauh." },
+        { q: "Air terjun mana yang bisa dikunjungi?", a: "Timbulun terletak di Painan Timur. Bayang Sani berada di Koto Baru dan bisa dipadukan dengan Jembatan Akar di Bayang Utara." },
         { q: "Bisa semua dalam sehari?", a: "Beberapa titik di area Painan cukup, tetapi objek lebih jauh butuh perjalanan terpisah." },
         { q: "Di mana sumber resminya?", a: "Gunakan peta resmi dan tanya petugas Painan; panduan ini tidak mengklaim daftar lengkap." },
       ],
@@ -423,7 +423,7 @@ export const pulau: Topic[] = [
       ],
       faqs: [
         { q: "What is near Pantai Carocok?", a: "The clearest are Bukit Langkisau and Cingkuak Island, both with a real route link from the beach." },
-        { q: "Are there waterfalls or lakes nearby?", a: "We do not include objects without a verified route link from the beach. Consult an official map for farther options." },
+        { q: "Which waterfalls can I visit?", a: "Timbulun is in Painan Timur. Bayang Sani is in Koto Baru and pairs with the root bridge in Bayang Utara." },
         { q: "Can all be done in a day?", a: "Several points in the Painan area are enough, but farther objects need a separate trip." },
         { q: "Where is the official source?", a: "Use an official map and ask Painan staff; this guide does not claim a complete list." },
       ],

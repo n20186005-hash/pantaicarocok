@@ -1,8 +1,9 @@
 ---
 /** Design contract: topic pages reuse the Strait Chart system—editorial columns, contour rules, and honest, non-commercial guidance. */
-import { content, siteName, type Lang } from "../data/content";
+import { siteName, type Lang } from "../data/content";
 import type { Topic } from "../data/topic-types";
-import { resolveRelated, groupLabel } from "../data/topic-registry";
+import { resolveRelated, groupLabel, allTopics } from "../data/topic-registry";
+import { mandehPierMap, mandehRouteSlug } from "../data/mandeh";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
 
@@ -16,11 +17,13 @@ interface Props {
 
 const { lang, topic, homePath, canonicalPath, alternatePath } = Astro.props;
 const isId = lang === "id";
-const t = content[lang];
 const tc = topic[lang];
 
 const groupName = groupLabel[topic.group][lang];
-const related = tc.related
+const relatedSlugs = topic.slug === "objek-sekitar"
+  ? [...tc.related, mandehRouteSlug, ...allTopics.filter((item) => item.group === "sekitar").map((item) => item.slug)]
+  : tc.related;
+const related = relatedSlugs
   .map((slug) => resolveRelated(slug, lang))
   .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
@@ -35,6 +38,7 @@ const webPage = {
   description: tc.description,
   url: topicUrl,
   inLanguage: isId ? "id-ID" : "en",
+  ...(topic.place && { mainEntity: { "@type": "TouristAttraction", name: tc.h1, hasMap: topic.place.map, image: new URL(topic.place.photo, Astro.site).href } }),
   isPartOf: { "@type": "WebSite", name: siteName[lang], url: homeUrl },
 };
 const breadcrumb = {
@@ -76,6 +80,19 @@ const updatedLabel = isId ? "Diperbarui" : "Updated";
   <section class="section topic-body" aria-label={tc.h1}>
     <div class="shell topic-grid">
       <div class="topic-sections">
+        {topic.place && (
+          <article class="topic-section">
+            <figure>
+              <img src={topic.place.photo} alt={tc.h1} loading="lazy" style="width:100%;height:auto" />
+              <figcaption><a href={topic.place.source}>{isId ? "Sumber foto" : "Photo source"}</a></figcaption>
+            </figure>
+            {topic.place.contact && <p>{isId ? "Kontak wisata" : "Visitor contact"} · <a href={topic.place.contact.split(" · ")[1]}>{topic.place.contact.split(" · ")[0]}</a></p>}
+            <p><a href={topic.place.map}>{isId ? "Lokasi, rute dan ulasan di Google Maps" : "Location, directions and reviews on Google Maps"}</a></p>
+          </article>
+        )}
+        {(topic.slug === mandehRouteSlug || topic.slug === "pulau-setan-mandeh") && (
+          <p><a href={mandehPierMap}>{isId ? "Peta dermaga keberangkatan di Tarusan" : "Map of the departure pier in Tarusan"}</a></p>
+        )}
         {tc.sections.map((section) => (
           <article class="topic-section">
             {section.kicker && <p class="eyebrow">{section.kicker}</p>}

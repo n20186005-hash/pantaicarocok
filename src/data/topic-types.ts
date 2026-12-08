@@ -1,5 +1,3 @@
-import type { Lang } from "./content";
-
 export interface TopicSection {
   kicker?: string;
   title: string;
@@ -20,7 +18,8 @@ export interface TopicContent {
 }
 export interface Topic {
   slug: string;
-  group: "kunjungan" | "pulau" | "makan" | "rencana";
+  group: "kunjungan" | "pulau" | "makan" | "rencana" | "sekitar";
+  place?: { map: string; source: string; contact?: string; photo: string };
   linkTitle: { id: string; en: string };
   id: TopicContent;
   en: TopicContent;
