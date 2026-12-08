@@ -4,6 +4,7 @@ import { siteName, type Lang } from "../data/content";
 import type { Topic } from "../data/topic-types";
 import { resolveRelated, groupLabel, allTopics } from "../data/topic-registry";
 import { mandehPierMap, mandehRouteSlug } from "../data/mandeh";
+import { mandehBoatSlugs } from "../data/mandeh-boat";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
 
@@ -90,7 +91,7 @@ const updatedLabel = isId ? "Diperbarui" : "Updated";
             <p><a href={topic.place.map}>{isId ? "Lokasi, rute dan ulasan di Google Maps" : "Location, directions and reviews on Google Maps"}</a></p>
           </article>
         )}
-        {(topic.slug === mandehRouteSlug || topic.slug === "pulau-setan-mandeh") && (
+        {(topic.slug === mandehRouteSlug || topic.slug === "pulau-setan-mandeh" || mandehBoatSlugs.includes(topic.slug)) && (
           <p><a href={mandehPierMap}>{isId ? "Peta dermaga keberangkatan di Tarusan" : "Map of the departure pier in Tarusan"}</a></p>
         )}
         {tc.sections.map((section) => (

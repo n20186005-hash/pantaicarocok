@@ -1,3 +1,5 @@
+import { mandehBoatPlaces } from "./mandeh-boat";
+
 export const mandehRouteSlug = "rute-painan-bayang-mandeh";
 
 export const mandehPlaces = [
@@ -101,7 +103,7 @@ export const mandehRoute: import("./topic-types").Topic = {
       { q: "Apa alternatif saat perahu tidak jalan?", a: "Dari Batu Kalang lanjutkan lewat darat ke Taman Puncak Paku dan Pantai Pakoe." },
       { q: "Singgah di mana jika waktu terbatas?", a: "Pilih satu tempat di Bayang, lalu lanjutkan ke Batu Kalang sebelum memilih Sungai Nyalo atau perjalanan perahu." },
     ],
-    related: ["objek-sekitar", "air-terjun-bayang-sani", "jembatan-akar-bayang", ...mandehPlaces.map(({ slug }) => slug)],
+    related: ["objek-sekitar", "air-terjun-bayang-sani", "jembatan-akar-bayang", ...[...mandehPlaces, ...mandehBoatPlaces].map(({ slug }) => slug)],
   },
   en: {
     title: "Painan–Bayang–Mandeh itinerary via Tarusan",
@@ -119,6 +121,6 @@ export const mandehRoute: import("./topic-types").Topic = {
       { q: "What if boats are not running?", a: "Continue overland from Batu Kalang to Taman Puncak Paku and Pantai Pakoe." },
       { q: "Where should I stop if time is short?", a: "Pick one Bayang stop, then continue to Batu Kalang before choosing Sungai Nyalo or a boat trip." },
     ],
-    related: ["objek-sekitar", "air-terjun-bayang-sani", "jembatan-akar-bayang", ...mandehPlaces.map(({ slug }) => slug)],
+    related: ["objek-sekitar", "air-terjun-bayang-sani", "jembatan-akar-bayang", ...[...mandehPlaces, ...mandehBoatPlaces].map(({ slug }) => slug)],
   },
 };

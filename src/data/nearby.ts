@@ -1,3 +1,4 @@
+import { mandehBoatPlaces } from "./mandeh-boat";
 import { mandehPlaces } from "./mandeh";
 import type { Topic } from "./topic-types";
 
@@ -62,6 +63,7 @@ const entries: Array<{ slug: string; name: string; area: string; photo: string; 
     related: ["air-terjun-bayang-sani", "air-terjun-timbulun"],
   },
   ...mandehPlaces,
+  ...mandehBoatPlaces,
 ];
 
 export const nearbyTopics: Topic[] = entries.map(({ slug, name, area, photo, source, contact, related, ...copy }) => {
