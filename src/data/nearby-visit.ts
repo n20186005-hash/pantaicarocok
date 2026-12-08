@@ -1,0 +1,240 @@
+type LocalVisit = {
+  type: string;
+  hours: string;
+  price: string;
+  facilities: string;
+  stay: string;
+  practicalQuestion: string;
+  practicalAnswer: string;
+};
+
+type Visit = { source?: string; id: LocalVisit; en: LocalVisit };
+
+export const nearbyVisit: Record<string, Visit> = {
+  "air-terjun-timbulun": {
+    source: "https://sisparnas.kemenpar.go.id/p/38697",
+    id: {
+      type: "Air terjun dan jalur tepi sungai",
+      hours: "Berjalanlah pada siang hari. Mulai dari gapura Jalan Air Duku dan sisakan waktu untuk perjalanan kembali sebelum gelap.",
+      price: "Sisparnas mencantumkan Rp10.000, sedangkan profil desa wisata di Jadesta mencantumkan Rp5.000. Gunakan tarif yang tercantum di loket.",
+      facilities: "Area parkir dan musala tercantum di profil desa wisata.",
+      stay: "Pilih penginapan di pusat Painan agar mudah menyiapkan bekal dan berangkat ke Jalan Air Duku pada pagi hari.",
+      practicalQuestion: "Apakah bisa langsung lanjut ke Pantai Carocok?",
+      practicalAnswer: "Bisa. Kembali dulu ke gapura, lalu gunakan kendaraan menuju pesisir Painan.",
+    },
+    en: {
+      type: "Waterfall and riverside path",
+      hours: "Walk in daylight. Start at the Jalan Air Duku gateway and allow time to return before dark.",
+      price: "Sisparnas lists Rp10,000 and the Jadesta village profile lists Rp5,000. Use the price posted at the ticket counter.",
+      facilities: "The tourism village profile lists parking and a prayer room.",
+      stay: "Stay in central Painan for easy access to supplies and a morning start toward Jalan Air Duku.",
+      practicalQuestion: "Can I continue straight to Pantai Carocok?",
+      practicalAnswer: "Yes. Return to the gateway first, then take a vehicle to the Painan waterfront.",
+    },
+  },
+  "air-terjun-bayang-sani": {
+    source: "https://sisparnas.kemenpar.go.id/p/38667",
+    id: {
+      type: "Air terjun bertingkat",
+      hours: "Datang saat terang dan mulai dari tingkat bawah. Tanyakan akses tingkat atas di pintu masuk setelah hujan.",
+      price: "Sisparnas mencantumkan Rp10.000 dan penjualan tiket di lokasi.",
+      facilities: "Pembelian tiket di lokasi. Jalur kunjungan bermula di bagian bawah air terjun.",
+      stay: "Gunakan Painan sebagai pangkalan untuk perjalanan sehari ke Koto Baru dan Puluik-Puluik.",
+      practicalQuestion: "Tingkat mana yang sebaiknya dijadikan tujuan pertama?",
+      practicalAnswer: "Mulai dari bagian bawah. Anda dapat melihat lebih banyak cabang air sekaligus dan memutuskan apakah akan melanjutkan.",
+    },
+    en: {
+      type: "Tiered waterfall",
+      hours: "Arrive in daylight and begin at the lower tier. After rain, ask at the entrance about access to the upper levels.",
+      price: "Sisparnas lists Rp10,000 and on-site ticket sales.",
+      facilities: "Tickets are sold on site. The visitor route starts near the lower falls.",
+      stay: "Base yourself in Painan for a day trip to Koto Baru and Puluik-Puluik.",
+      practicalQuestion: "Which tier should I visit first?",
+      practicalAnswer: "Start at the lower falls. You can see several branches of the cascade together and decide whether to continue.",
+    },
+  },
+  "jembatan-akar-bayang": {
+    source: "https://kamano.id/explore/jembatan-akar-6abb1004656c1",
+    id: {
+      type: "Jembatan akar hidup di atas Sungai Bayang",
+      hours: "Direktori wisata Kamano mencantumkan tutup pukul 18.00 WIB. Waktu penyeberangan mengikuti arahan petugas.",
+      price: "Kamano mencantumkan Rp5.000. Beli tiket di akses wisata.",
+      facilities: "Jadesta mencantumkan area parkir dan tempat makan di Desa Wisata Puluik-Puluik.",
+      stay: "Menginap di Painan memudahkan kunjungan ke jembatan pada pagi hari dan singgah di Bayang Sani.",
+      practicalQuestion: "Perlukah bergantian saat menyeberang?",
+      practicalAnswer: "Ikuti pembatasan petugas. Jika rombongan sedang melintas, tunggu di tepian dan ambil foto dari jalur masuk.",
+    },
+    en: {
+      type: "Living root bridge over the Bayang River",
+      hours: "The Kamano tourism directory lists a closing time of 6:00 p.m. WIB. Follow staff instructions for crossing times.",
+      price: "Kamano lists Rp5,000. Buy your ticket at the visitor entrance.",
+      facilities: "Jadesta lists parking and places to eat in the Puluik-Puluik tourism village.",
+      stay: "Stay in Painan for a morning bridge visit and a stop at Bayang Sani.",
+      practicalQuestion: "Should I take turns crossing the bridge?",
+      practicalAnswer: "Follow the limits set by staff. If a group is crossing, wait on the bank and take pictures from the approach.",
+    },
+  },
+  "pantai-batu-kalang": {
+    source: "https://sisparnas.kemenpar.go.id/p/78666",
+    id: {
+      type: "Pantai pasir dengan bongkah granit",
+      hours: "Sisparnas mencantumkan kunjungan setiap hari. Pagi hari memberi waktu berjalan di pasir sebelum melanjutkan ke dermaga atau Sungai Nyalo.",
+      price: "Sisparnas mencantumkan Rp5.000 dengan pembayaran tunai di lokasi. Tanyakan tarif parkir di akses yang digunakan.",
+      facilities: "Sisparnas mencantumkan parkir, toilet umum dan layanan makanan atau minuman.",
+      stay: "Pilih Tarusan untuk keberangkatan perahu pagi atau Painan jika perjalanan berlanjut ke Bayang.",
+      practicalQuestion: "Bisakah membayar dengan uang tunai di lokasi?",
+      practicalAnswer: "Ya. Sisparnas mencantumkan pembayaran tunai; siapkan pecahan kecil untuk tiket dan parkir.",
+    },
+    en: {
+      type: "Sandy beach with granite boulders",
+      hours: "Sisparnas lists daily visits. A morning stop leaves time for a beach walk before continuing to the pier or Sungai Nyalo.",
+      price: "Sisparnas lists Rp5,000, payable in cash on site. Ask at your chosen approach about parking charges.",
+      facilities: "Sisparnas lists parking, public toilets and food or drink services.",
+      stay: "Choose Tarusan for a morning boat departure or Painan if you are continuing toward Bayang.",
+      practicalQuestion: "Can I pay in cash at the beach?",
+      practicalAnswer: "Yes. Sisparnas lists cash payment. Bring small notes for admission and parking.",
+    },
+  },
+  "taman-puncak-paku": {
+    id: {
+      type: "Taman pandang di perbukitan Sungai Nyalo",
+      hours: "Pilih waktu terang dengan pandangan terbuka ke teluk. Lihat papan jam kunjungan di pintu taman.",
+      price: "Tanyakan biaya masuk taman dan parkir di pintu. Pantai Pakoe memakai akses tersendiri.",
+      facilities: "Area pandang di taman; siapkan air minum sebelum berangkat ke perbukitan.",
+      stay: "Cari penginapan di Sungai Nyalo bila ingin menggabungkan taman dengan sore di Pantai Pakoe.",
+      practicalQuestion: "Di mana sebaiknya berhenti untuk melihat teluk?",
+      practicalAnswer: "Masuk ke area taman dan gunakan sisi yang menghadap teluk. Hindari berhenti untuk berfoto di tikungan jalan.",
+    },
+    en: {
+      type: "Hilltop viewpoint garden in Sungai Nyalo",
+      hours: "Choose daylight with an open view over the bay. Read the visiting hours posted at the garden entrance.",
+      price: "Ask at the entrance about garden admission and parking. Pantai Pakoe has its own approach.",
+      facilities: "Viewing area inside the garden. Bring drinking water before heading uphill.",
+      stay: "Look for accommodation in Sungai Nyalo if you want to pair the garden with a late-afternoon visit to Pantai Pakoe.",
+      practicalQuestion: "Where should I stop to see the bay?",
+      practicalAnswer: "Enter the garden and use the bay-facing side. Avoid stopping for photos on a road bend.",
+    },
+  },
+  "pantai-pakoe": {
+    source: "https://jadesta.kemenpar.go.id/atraksi/berburu_sunset",
+    id: {
+      type: "Pantai untuk menikmati cahaya sore",
+      hours: "Tiba sebelum matahari terbenam dan atur kendaraan pulang terlebih dahulu. Jadwalkan kegiatan Berburu Sunset melalui desa wisata.",
+      price: "Jadesta mencantumkan paket Berburu Sunset mulai Rp45.000. Tanyakan tiket pantai secara terpisah.",
+      facilities: "Jadesta mencantumkan kamar mandi umum untuk kegiatan ini.",
+      stay: "Gunakan Sungai Nyalo sebagai pangkalan jika ingin menikmati matahari terbenam tanpa perjalanan pulang yang panjang.",
+      practicalQuestion: "Berapa lama sebaiknya menyiapkan waktu di tepi pantai?",
+      practicalAnswer: "Sisakan waktu untuk berjalan dari akses pantai, memilih sudut menghadap air, dan kembali ke kendaraan sebelum gelap.",
+    },
+    en: {
+      type: "Beach for late-afternoon light",
+      hours: "Arrive before sunset and arrange your return transport in advance. Schedule the sunset outing through the tourism village.",
+      price: "Jadesta lists the sunset outing from Rp45,000. Ask about beach admission separately.",
+      facilities: "Jadesta lists public restrooms for this outing.",
+      stay: "Use Sungai Nyalo as a base if you want to watch sunset without a long drive back.",
+      practicalQuestion: "How much time should I leave at the beach?",
+      practicalAnswer: "Allow time to walk from the entrance, find an angle over the water and return to your vehicle before dark.",
+    },
+  },
+  "pulau-setan-mandeh": {
+    id: {
+      type: "Pulau wisata berpantai di Teluk Mandeh",
+      hours: "Atur jam berangkat dan jemput dengan awak perahu. Jadwalkan kembali ke Tarusan sebelum gelap.",
+      price: "Sepakati harga perahu pulang-pergi dan tanyakan biaya turun di pulau sebagai komponen tersendiri sebelum naik.",
+      facilities: "Pantai menjadi area singgah. Bawa air minum dan pelampung dari titik keberangkatan.",
+      stay: "Menginap di Tarusan untuk berangkat dari Ampang Pulai pada pagi hari dan kembali ke pangkalan yang sama.",
+      practicalQuestion: "Apa yang harus saya sebut saat memesan perahu?",
+      practicalAnswer: "Sebut Pulau Setan atau Pulau Sultan di Teluk Mandeh, jumlah penumpang, dan waktu jemput yang Anda inginkan.",
+    },
+    en: {
+      type: "Beach island in Mandeh Bay",
+      hours: "Schedule departure and pickup with the crew. Plan to return to Tarusan before dark.",
+      price: "Agree on the round-trip boat fare and ask separately about any island landing charge before boarding.",
+      facilities: "The beach is the shore stop. Bring drinking water and arrange life jackets at the departure point.",
+      stay: "Stay in Tarusan for a morning departure from Ampang Pulai and a return to the same base.",
+      practicalQuestion: "What should I tell the crew when booking?",
+      practicalAnswer: "Name Pulau Setan or Pulau Sultan in Mandeh Bay, give your passenger count, and request a pickup time.",
+    },
+  },
+  "sir-ketek": {
+    id: {
+      type: "Pulau kecil berbatu",
+      hours: "Susun waktu kunjungan melalui awak perahu di Tarusan. Pilih perjalanan siang hari agar tebing terlihat dari perahu.",
+      price: "Minta harga perahu pulang-pergi. Tanyakan biaya tersendiri untuk kegiatan yang dipesan pada pengelolanya.",
+      facilities: "Siapkan air minum, tas kedap air, dan pelampung di darat sebelum menyeberang.",
+      stay: "Pilih Tarusan atau Ampang Pulai jika ingin memulai perjalanan perahu pada pagi hari.",
+      practicalQuestion: "Bagaimana menghindari salah tujuan antara Ketek dan Gadang?",
+      practicalAnswer: "Sebut Sironjong Ketek saat memesan dan tunjukkan peta pulau itu kepada awak sebelum berangkat.",
+    },
+    en: {
+      type: "Small rocky island",
+      hours: "Arrange the visit with a boat crew in Tarusan. Choose daylight so the cliff is visible from the boat.",
+      price: "Request a round-trip fare. Ask the activity operator separately about any booked activity charges.",
+      facilities: "Bring water and a dry bag, and arrange life jackets before leaving shore.",
+      stay: "Choose Tarusan or Ampang Pulai for a morning boat trip.",
+      practicalQuestion: "How do I avoid mixing up Ketek and Gadang?",
+      practicalAnswer: "Specify Sironjong Ketek at booking and show the crew its location on the map before departure.",
+    },
+  },
+  "pulau-cubadak": {
+    id: {
+      type: "Pulau berhutan di sisi luar teluk",
+      hours: "Sepakati jam singgah dengan awak dan pihak penerima di dermaga yang akan digunakan.",
+      price: "Minta harga yang menjelaskan apakah perahu hanya melintas atau mencakup pendaratan dan penjemputan.",
+      facilities: "Gunakan dermaga yang disepakati. Isi bekal di Tarusan sebelum perjalanan.",
+      stay: "Tarusan praktis untuk perjalanan sehari. Untuk menginap di pulau, pesan langsung dengan tuan rumah dan atur penyeberangan sesuai lokasi penginapan.",
+      practicalQuestion: "Apakah pin pulau menunjukkan tempat turun?",
+      practicalAnswer: "Pin menunjukkan lokasi pulau. Minta awak menyebutkan dermaga yang akan dipakai dan cocokkan dengan pihak penerima.",
+    },
+    en: {
+      type: "Wooded island on the outer bay",
+      hours: "Set a visit time with the crew and the person receiving you at your chosen jetty.",
+      price: "Request a fare that specifies whether the boat will pass the island or includes landing and pickup.",
+      facilities: "Use the agreed jetty. Pick up supplies in Tarusan before departure.",
+      stay: "Tarusan is practical for a day trip. For an island stay, book with your host and match the crossing to your accommodation.",
+      practicalQuestion: "Does the island pin identify the landing?",
+      practicalAnswer: "The pin locates the island. Ask the crew to name the jetty and confirm it with your host.",
+    },
+  },
+  "kapo-kapo": {
+    id: {
+      type: "Kampung pesisir dan tepian mangrove",
+      hours: "Atur waktu datang dan jemput dengan awak. Tanyakan titik sandar yang sesuai dengan pasang pada hari kunjungan.",
+      price: "Pisahkan ongkos perahu dari biaya makan atau menginap, lalu konfirmasikan kedua bagian saat memesan.",
+      facilities: "Titik sandar dan jalur kampung. Atur makan serta kebutuhan menginap dengan tuan rumah.",
+      stay: "Untuk bermalam di Kapo-Kapo, hubungi tuan rumah sebelum menyeberang dan teruskan lokasi jemput ke awak.",
+      practicalQuestion: "Apakah semua perahu yang melewati Cubadak singgah di Kapo-Kapo?",
+      practicalAnswer: "Sebut Kampung Kapo-Kapo sebagai tempat turun saat memesan dan minta jam serta lokasi jemput ditetapkan.",
+    },
+    en: {
+      type: "Coastal hamlet and mangrove shore",
+      hours: "Set arrival and pickup times with the crew. Ask which landing suits the tide on the day.",
+      price: "Separate the boat fare from meal or lodging charges and confirm both when booking.",
+      facilities: "Boat landing and village paths. Arrange meals and overnight needs with your host.",
+      stay: "For an overnight visit, contact a Kapo-Kapo host before crossing and share the pickup point with the crew.",
+      practicalQuestion: "Does every boat passing Cubadak stop in Kapo-Kapo?",
+      practicalAnswer: "Name Kampung Kapo-Kapo as your landing at booking and set the pickup time and location.",
+    },
+  },
+  "desa-wisata-sungai-pinang": {
+    source: "https://jadesta.kemenpar.go.id/desa/sungai_pinang",
+    id: {
+      type: "Desa wisata dan kampung nelayan",
+      hours: "Untuk kegiatan bersama warga, buat janji melalui kontak desa wisata. Datang pada siang hari untuk berjalan di area terbuka bagi pengunjung.",
+      price: "Tanyakan harga kegiatan, pemandu, atau layanan makan kepada kontak desa sebelum memesan.",
+      facilities: "Titik temu desa wisata dan jalur kampung; tanyakan tempat parkir kepada pengelola.",
+      stay: "Tanyakan penginapan setempat melalui desa wisata atau pilih Sungai Nyalo untuk persinggahan di jalur pesisir.",
+      practicalQuestion: "Bagaimana mengatur kunjungan yang melibatkan nelayan?",
+      practicalAnswer: "Hubungi desa wisata untuk menyepakati kegiatan dan titik temu. Minta izin sebelum memotret warga atau perlengkapan mereka dari dekat.",
+    },
+    en: {
+      type: "Tourism village and fishing settlement",
+      hours: "Arrange hosted activities through the tourism village. Visit during daylight to walk in public visitor areas.",
+      price: "Ask the village contact for activity, guide or meal prices before booking.",
+      facilities: "Tourism village meeting point and village paths. Ask the team where to park.",
+      stay: "Ask the village about local accommodation or choose Sungai Nyalo as a stop along the coast road.",
+      practicalQuestion: "How can I arrange a visit with local fishers?",
+      practicalAnswer: "Contact the village to agree on an activity and meeting point. Ask before taking close-up photographs of residents or their equipment.",
+    },
+  },
+};

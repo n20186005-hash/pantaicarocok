@@ -74,7 +74,14 @@ const updatedLabel = isId ? "Diperbarui" : "Updated";
       <p class="eyebrow">{groupName}</p>
       <h1 id="topic-title">{tc.h1}</h1>
       <p class="lead-copy topic-lead">{tc.lead}</p>
-      {topic.place && <p><a href={topic.place.map}>{isId ? "Buka lokasi di Google Maps" : "Open location in Google Maps"}</a></p>}
+      {topic.place && (
+        <p>
+          <a href={topic.place.map}>{isId ? "Lokasi di Google Maps" : "Location on Google Maps"}</a>
+          {" · "}
+          <a href="#visitor-reviews">{isId ? "Penilaian dan ulasan" : "Ratings and reviews"}</a>
+        </p>
+      )}
+      {tc.visitHours && <p><strong>{isId ? "Waktu kunjungan" : "Visiting hours"}</strong> · {tc.visitHours}</p>}
       <p class="topic-updated"><small>{updatedLabel} · {tc.updated}</small></p>
     </div>
   </section>
@@ -107,13 +114,21 @@ const updatedLabel = isId ? "Diperbarui" : "Updated";
         {tc.sections.map((section) => (
           <article class="topic-section">
             {section.kicker && <p class="eyebrow">{section.kicker}</p>}
-            <h2>{section.title}</h2>
+            <h2 id={section.anchor}>{section.title}</h2>
             {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
             {section.bullets && (
               <ul class="topic-bullets">
                 {section.bullets.map((bullet) => <li>{bullet}</li>)}
               </ul>
             )}
+            {section.facts && (
+              <table>
+                <tbody>
+                  {section.facts.map(({ label, value }) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+                </tbody>
+              </table>
+            )}
+            {section.link && <p><a href={section.link.href}>{section.link.label}</a></p>}
             {section.steps && <ol>{section.steps.map((step) => <li>{step}</li>)}</ol>}
             {section.callout && (
               <aside class="topic-callout">
@@ -169,3 +184,18 @@ const updatedLabel = isId ? "Diperbarui" : "Updated";
 <script is:inline type="application/ld+json" set:html={JSON.stringify(webPage).replace(/</g, "\\u003c")}></script>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumb).replace(/</g, "\\u003c")}></script>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(faqPage).replace(/</g, "\\u003c")}></script>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+  }
+  th, td {
+    padding: .75rem .5rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    text-align: start;
+  }
+  th { width: 32%; }
+</style>

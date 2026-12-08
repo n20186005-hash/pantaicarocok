@@ -1,3 +1,4 @@
+import { nearbyVisit } from "./nearby-visit";
 import { nearbyDetails } from "./nearby-details";
 import { mandehBoatPlaces } from "./mandeh-boat";
 import { mandehPlaces } from "./mandeh";
@@ -69,13 +70,17 @@ const entries: Array<{ slug: string; name: string; area: string; photo: string; 
 
 export const nearbyTopics: Topic[] = entries.map(({ slug, name, area, photo, source, contact, related, ...copy }) => {
   const details = nearbyDetails[slug];
+  const visit = nearbyVisit[slug];
   const address = area + ", Kabupaten Pesisir Selatan, Sumatera Barat";
   const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(details.mapQuery ?? (name + ", " + address));
   function localize(lang: "id" | "en") {
     const id = lang === "id";
     const [lead, access, experience, admission, tips] = copy[lang];
     const [stewardship, background, observation, arrival, walk, photoTip, q, a] = details[lang];
+    const practical = visit[lang];
+    const mapLink = { label: id ? "Buka lokasi di Google Maps" : "Open location in Google Maps", href: map };
     return {
+      visitHours: practical.hours,
       about: { stewardship, background, reference: details.reference },
       title: id ? name + " — Rute dan panduan kunjungan" : name + " — Directions and visitor guide",
       description: lead,
@@ -83,12 +88,34 @@ export const nearbyTopics: Topic[] = entries.map(({ slug, name, area, photo, sou
       lead,
       updated: id ? "8 Desember 2026" : "8 December 2026",
       sections: [
-        { title: id ? "Dasar kunjungan" : "Visitor information", paragraphs: [address + ".", admission] },
-        { title: id ? "Cara menuju lokasi" : "Getting there", paragraphs: [access] },
+        { title: id ? "Saran kunjungan" : "Planning your visit", paragraphs: [tips] },
+        { title: id ? "Ciri khas tempat ini" : "What makes this place distinctive", paragraphs: [experience] },
+        {
+          title: id ? "Informasi dasar" : "Visitor information",
+          facts: [
+            { label: id ? "Jenis tempat" : "Type", value: practical.type },
+            { label: id ? "Alamat" : "Address", value: address },
+            { label: id ? "Akses masuk" : "Approach", value: arrival },
+            { label: id ? "Fasilitas dan persiapan" : "Facilities and supplies", value: practical.facilities },
+          ],
+        },
+        { title: id ? "Jam kunjungan" : "Visiting hours", paragraphs: [practical.hours] },
+        {
+          title: id ? "Tiket dan biaya" : "Admission and fares", paragraphs: [practical.price],
+          link: visit.source ? { label: id ? "Rujukan informasi kunjungan" : "Visitor information source", href: visit.source } : undefined,
+        },
+        { title: id ? "Transportasi" : "Getting there", paragraphs: [access] },
+        { title: id ? "Sejarah dan detail yang bisa diamati" : "History and details to look for", paragraphs: [observation] },
         { title: id ? "Urutan kunjungan" : "Visit in order", steps: [arrival, walk] },
-        { title: id ? "Detail yang bisa diamati" : "What to look for", paragraphs: [observation] },
-        { title: id ? "Yang bisa dilihat dan difoto" : "What to see and photograph", paragraphs: [experience], callout: { title: id ? "Sudut foto" : "Photo angle", text: photoTip } },
-        { title: id ? "Persiapan kunjungan" : "Planning your visit", paragraphs: [tips] },
+        { title: id ? "Sebelum masuk atau menyeberang" : "Before entering or boarding", paragraphs: [admission] },
+        { title: id ? "Sudut foto" : "Photo angles", paragraphs: [photoTip] },
+        { title: id ? "Saran menginap" : "Where to stay", paragraphs: [practical.stay] },
+        {
+          anchor: "visitor-reviews",
+          title: id ? "Ulasan pengunjung" : "Visitor reviews",
+          link: { label: id ? "Lihat penilaian dan ulasan di Google Maps" : "See ratings and reviews on Google Maps", href: map },
+        },
+        { title: id ? "Alamat dan peta" : "Address and map", paragraphs: [address], link: mapLink },
       ],
       faqs: [
         { q: id ? "Di mana lokasinya?" : "Where is it?", a: area + ", Pesisir Selatan." },
@@ -97,6 +124,8 @@ export const nearbyTopics: Topic[] = entries.map(({ slug, name, area, photo, sou
         { q: id ? "Dari mana sebaiknya mengambil foto?" : "Where should I take photographs?", a: experience },
         { q: id ? "Apa yang perlu diketahui sebelum berangkat?" : "What should I know before setting off?", a: tips },
         { q, a },
+        { q: practical.practicalQuestion, a: practical.practicalAnswer },
+        { q: id ? "Apa yang tersedia di lokasi?" : "What facilities are available?", a: practical.facilities },
       ],
       related: ["objek-sekitar", ...related],
     };
